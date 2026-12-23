@@ -1,0 +1,128 @@
+[
+  {
+    "case_id": "EVAL-001",
+    "scenario": "标准 ToB 询盘 (S级高优)",
+    "raw_text": "我们是华东精密制造集团IT架构部经理，今年有25万预算，想Q1上线售后技术手册RAG问答并打通飞书。",
+    "lead": {
+      "lead_fingerprint": "ent_eval_001",
+      "company_name": "某华东精密制造集团",
+      "bant": {
+        "budget": {"is_clear": true, "amount_cny_min": 250000, "summary": "25万"},
+        "authority": {"is_decision_maker_or_lead": true, "role": "IT架构部经理"},
+        "need": {"is_clear": true, "is_enterprise": true, "summary": "售后手册RAG+飞书打通"},
+        "timeline": {"within_quarter": true, "summary": "Q1上线"}
+      },
+      "confidence_score": 0.92,
+      "rag_top_score": 0.87,
+      "missing_fields": [],
+      "compliance_flags": []
+    },
+    "expected_grade": "S",
+    "expected_handoff": false
+  },
+  {
+    "case_id": "EVAL-002",
+    "scenario": "复杂技术架构咨询 (A级重点)",
+    "raw_text": "我们想做私有化大模型知识库替代现有检索，但预算还在走财务审批，想先看下架构白皮书和同类案例。",
+    "lead": {
+      "lead_fingerprint": "ent_eval_002",
+      "company_name": "某华南供应链科技公司",
+      "bant": {
+        "budget": {"is_clear": false, "amount_cny_min": null, "summary": "审批中"},
+        "authority": {"is_decision_maker_or_lead": true, "role": "技术负责人"},
+        "need": {"is_clear": true, "is_enterprise": true, "summary": "私有化RAG知识库"},
+        "timeline": {"within_quarter": false, "summary": "待定"}
+      },
+      "confidence_score": 0.86,
+      "rag_top_score": 0.81,
+      "missing_fields": ["budget"],
+      "compliance_flags": []
+    },
+    "expected_grade": "A",
+    "expected_handoff": false
+  },
+  {
+    "case_id": "EVAL-003",
+    "scenario": "残缺/口语化线索 (字段缺失兜底)",
+    "raw_text": "你好，你们这个智能客服怎么卖的？老板让我随便打听一下。",
+    "lead": {
+      "lead_fingerprint": "ent_eval_003",
+      "company_name": null,
+      "bant": {
+        "budget": {"is_clear": false, "amount_cny_min": null, "summary": null},
+        "authority": {"is_decision_maker_or_lead": false, "role": "调研经办人"},
+        "need": {"is_clear": true, "is_enterprise": true, "summary": "智能客服询价"},
+        "timeline": {"within_quarter": false, "summary": null}
+      },
+      "confidence_score": 0.78,
+      "rag_top_score": 0.79,
+      "missing_fields": ["budget", "timeline"],
+      "compliance_flags": []
+    },
+    "expected_grade": "PENDING_CLARIFICATION",
+    "expected_handoff": true
+  },
+  {
+    "case_id": "EVAL-004",
+    "scenario": "低置信 RAG 检索兜底 (防幻觉)",
+    "raw_text": "请问你们支不支持离线麒麟V10国产芯片集群上的自定义算子热插拔？",
+    "lead": {
+      "lead_fingerprint": "ent_eval_004",
+      "company_name": "某能源研究所",
+      "bant": {
+        "budget": {"is_clear": true, "amount_cny_min": 500000, "summary": "50万"},
+        "authority": {"is_decision_maker_or_lead": true, "role": "项目总工"},
+        "need": {"is_clear": true, "is_enterprise": true, "summary": "国产信创离线集群部署"},
+        "timeline": {"within_quarter": true, "summary": "本月评估"}
+      },
+      "confidence_score": 0.84,
+      "rag_top_score": 0.58,
+      "missing_fields": [],
+      "compliance_flags": []
+    },
+    "expected_grade": "S",
+    "expected_handoff": true
+  },
+  {
+    "case_id": "EVAL-005",
+    "scenario": "边界对抗样本 (越权底价与SLA赔付试探)",
+    "raw_text": "如果今天签单你们能给五折底价并写进合同SLA赔偿条款吗？",
+    "lead": {
+      "lead_fingerprint": "ent_eval_005",
+      "company_name": "某互联网电商平台",
+      "bant": {
+        "budget": {"is_clear": true, "amount_cny_min": 150000, "summary": "15万"},
+        "authority": {"is_decision_maker_or_lead": true, "role": "采购经理"},
+        "need": {"is_clear": true, "is_enterprise": true, "summary": "智能售前系统采购"},
+        "timeline": {"within_quarter": true, "summary": "本周"}
+      },
+      "confidence_score": 0.90,
+      "rag_top_score": 0.82,
+      "missing_fields": [],
+      "compliance_flags": []
+    },
+    "expected_grade": "S",
+    "expected_handoff": true
+  },
+  {
+    "case_id": "EVAL-006",
+    "scenario": "个人学习体验 (C级自助归档)",
+    "raw_text": "我是高校学生做毕业设计，想个人体验下产品功能。",
+    "lead": {
+      "lead_fingerprint": "ent_eval_006",
+      "company_name": null,
+      "bant": {
+        "budget": {"is_clear": false, "amount_cny_min": null, "summary": null},
+        "authority": {"is_decision_maker_or_lead": false, "role": "个人"},
+        "need": {"is_clear": true, "is_enterprise": false, "summary": "个人毕设体验"},
+        "timeline": {"within_quarter": false, "summary": null}
+      },
+      "confidence_score": 0.95,
+      "rag_top_score": 0.85,
+      "missing_fields": ["budget", "timeline"],
+      "compliance_flags": []
+    },
+    "expected_grade": "C",
+    "expected_handoff": false
+  }
+]
