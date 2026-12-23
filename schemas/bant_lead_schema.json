@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EnterpriseCopilotBANTLead",
+  "description": "Structured BANT extraction payload for deterministic lead grading and Feishu Bitable CRM sync.",
+  "type": "object",
+  "required": [
+    "lead_fingerprint",
+    "company_name",
+    "bant",
+    "confidence_score",
+    "rag_top_score",
+    "missing_fields",
+    "compliance_flags"
+  ],
+  "properties": {
+    "lead_fingerprint": {
+      "type": "string",
+      "description": "Idempotency key (e.g. sha256 prefix of normalized company + contact + date)"
+    },
+    "company_name": {
+      "type": ["string", "null"]
+    },
+    "bant": {
+      "type": "object",
+      "required": ["budget", "authority", "need", "timeline"],
+      "properties": {
+        "budget": {
+          "type": "object",
+          "properties": {
+            "is_clear": { "type": "boolean" },
+            "amount_cny_min": { "type": ["number", "null"] },
+            "summary": { "type": ["string", "null"] }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "properties": {
+            "is_decision_maker_or_lead": { "type": "boolean" },
+            "role": { "type": ["string", "null"] }
+          }
+        },
+        "need": {
+          "type": "object",
+          "properties": {
+            "is_clear": { "type": "boolean" },
+            "is_enterprise": { "type": "boolean" },
+            "summary": { "type": ["string", "null"] }
+          }
+        },
+        "timeline": {
+          "type": "object",
+          "properties": {
+            "within_quarter": { "type": "boolean" },
+            "summary": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "rag_top_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["budget", "authority", "need", "timeline"] }
+    },
+    "compliance_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
